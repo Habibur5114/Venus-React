@@ -9,6 +9,7 @@ import Portfolio from './components/layout/Portfolio';
 import Testimonial from './components/layout/Testimonial';
 import LatestBlogNews from './components/layout/LatestBlogNews';
 import Footer from './components/layout/Footer';
+import Sign from './components/layout/Sign';
 import { useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, BriefcaseBusiness, Users, WalletCards } from 'lucide-react';
 import AdminNavbar from './components/admin/layout/Navbar';
@@ -157,7 +158,7 @@ function App() {
       <Routes>
        
         <Route path="/" element={<HomePage />} />
-
+        <Route path="/Sign" element={<Sign />} />
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
           <Route path="category" element={<AdminCategory />} />

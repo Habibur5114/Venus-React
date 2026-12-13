@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronDown, Moon, Sun, Menu, X } from 'lucide-react';
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [mobileBlogOpen, setMobileBlogOpen] = useState(false);
-  
+
   // Theme state: defaults to saved preference or system preference
   const [darkMode, setDarkMode] = useState(() => {
     return (
@@ -33,7 +34,7 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 w-full bg-white dark:bg-slate-900 border-b border-gray-100 dark:border-slate-800 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
-          
+
           {/* Logo / Branding */}
           <div className="flex items-center gap-2 cursor-pointer flex-shrink-0">
             <div className="flex gap-0.5">
@@ -51,8 +52,8 @@ export default function Navbar() {
             <a href="#about" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
             <a href="#services" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Services</a>
             <a href="#portfolio" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Portfolio</a>
-            
-            
+
+
             <div className="relative group py-6">
               <button className="flex items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer focus:outline-none">
                 <span>Blog</span>
@@ -89,18 +90,24 @@ export default function Navbar() {
             >
               {darkMode ? <Sun className="w-5 h-5 fill-current" /> : <Moon className="w-5 h-5 fill-current" />}
             </button>
-            
+
             {/* Sign In */}
-            <a 
-              href="#signin" 
+            {/* <a
+              href="#signin"
               className="px-6 py-2.5 text-blue-600 dark:text-blue-400 font-medium border border-blue-500 rounded-md hover:bg-blue-50 dark:hover:bg-slate-800 transition-all text-sm"
             >
               Sign In
-            </a>
-            
+            </a> */}
+            <Link
+              to="/sign"
+              className="px-6 py-2.5 text-blue-600 dark:text-blue-400 font-medium border border-blue-500 rounded-md hover:bg-blue-50 dark:hover:bg-slate-800 transition-all text-sm"
+            >
+              Sign In
+            </Link>
+
             {/* Sign Up */}
-            <a 
-              href="#signup" 
+            <a
+              href="#Sign"
               className="px-6 py-2.5 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition-all shadow-sm text-sm"
             >
               Sign Up
@@ -134,7 +141,7 @@ export default function Navbar() {
             <a href="#about" className="block px-3 py-2 hover:bg-gray-50 dark:hover:bg-slate-800 rounded-md">About</a>
             <a href="#services" className="block px-3 py-2 hover:bg-gray-50 dark:hover:bg-slate-800 rounded-md">Services</a>
             <a href="#portfolio" className="block px-3 py-2 hover:bg-gray-50 dark:hover:bg-slate-800 rounded-md">Portfolio</a>
-            
+
             <div>
               <button
                 onClick={() => setMobileBlogOpen(!mobileBlogOpen)}
@@ -153,16 +160,16 @@ export default function Navbar() {
 
             <a href="#contact" className="block px-3 py-2 hover:bg-gray-50 dark:hover:bg-slate-800 rounded-md">Contact</a>
             <a href="#documentation" className="block px-3 py-2 hover:bg-gray-50 dark:hover:bg-slate-800 rounded-md">Documentation</a>
-            
+
             <div className="pt-4 border-t border-gray-100 dark:border-slate-800 flex flex-col gap-3">
-              <a 
-                href="#signin" 
+              <a
+                href="#Sign"
                 className="w-full text-center py-2.5 text-blue-600 dark:text-blue-400 border border-blue-500 rounded-md font-medium text-sm"
               >
                 Sign In
               </a>
-              <a 
-                href="#signup" 
+              <a
+                href="#signup"
                 className="w-full text-center py-2.5 bg-blue-600 text-white rounded-md font-medium text-sm"
               >
                 Sign Up
